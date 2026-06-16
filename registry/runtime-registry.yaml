@@ -1,0 +1,68 @@
+version: 1
+runtime: opencode
+
+agents:
+  functional-ci-action-writer:
+    role: roles/functional-ci-action-writer.md
+    adapter: .opencode/agents/functional-ci-action-writer.md
+    schema: schemas/ci-action-writer-result.schema.json
+    output_to: aufheben-designer
+    write_scope:
+      - .github/workflows/**
+  security-ci-action-writer:
+    role: roles/security-ci-action-writer.md
+    adapter: .opencode/agents/security-ci-action-writer.md
+    schema: schemas/ci-action-writer-result.schema.json
+    output_to: aufheben-designer
+    write_scope:
+      - .github/workflows/**
+  nonfunctional-ci-action-writer:
+    role: roles/nonfunctional-ci-action-writer.md
+    adapter: .opencode/agents/nonfunctional-ci-action-writer.md
+    schema: schemas/ci-action-writer-result.schema.json
+    output_to: aufheben-designer
+    write_scope:
+      - .github/workflows/**
+  aggressive-designer:
+    role: roles/aggressive-designer.md
+    adapter: .opencode/agents/aggressive-designer.md
+    schema: schemas/design-proposal.schema.json
+    output_to: aufheben-designer
+    write_scope: []
+  conservative-designer:
+    role: roles/conservative-designer.md
+    adapter: .opencode/agents/conservative-designer.md
+    schema: schemas/design-proposal.schema.json
+    output_to: aufheben-designer
+    write_scope: []
+  genius:
+    role: roles/genius.md
+    adapter: .opencode/agents/genius.md
+    schema: schemas/genius-packet.schema.json
+    output_to: aufheben-designer
+    write_scope: []
+  aufheben-designer:
+    role: roles/aufheben-designer.md
+    adapter: .opencode/agents/aufheben-designer.md
+    schema: schemas/implementation-contract.schema.json
+    output_to: implementer
+    write_scope: []
+  implementer:
+    role: roles/implementer.md
+    adapter: .opencode/agents/implementer.md
+    schema: schemas/implementation-result.schema.json
+    output_to:
+    write_scope:
+      - implementation-contract
+  linon:
+    role: roles/linon.md
+    adapter: .opencode/agents/linon.md
+    schema: schemas/linon-review.schema.json
+    output_to:
+    write_scope: []
+  stefan:
+    role: roles/stefan.md
+    adapter: .opencode/agents/stefan.md
+    schema: schemas/aesthetic-review.schema.json
+    output_to:
+    write_scope: []
